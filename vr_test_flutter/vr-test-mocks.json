@@ -1,0 +1,148 @@
+{
+  "uuid": "f64fdfbd-5298-49fa-b310-e58db01c1b14",
+  "lastMigration": 33,
+  "name": "Vr test mocks",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3003,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "18e92c0d-194f-4aa4-b642-4b8f5c9432c8",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "api/messages",
+      "responses": [
+        {
+          "uuid": "626c3f3a-a236-4c91-a3cd-8a7fb1aa85da",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 202,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "0dea0301-0624-4a1c-9372-ecf9e8ec99c4",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/messages/status/:id",
+      "responses": [
+        {
+          "uuid": "d2f711cc-1cd0-4373-875f-545288306685",
+          "body": "{\n  \"mensagemId\": \"019a1794-6690-7088-86b0-b7cab78e4dd0\",\n  \"status\": \"PROCESSADO_SUCESSO\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "7e001aff-07d0-424d-b5ca-82dc4c1c5af2",
+          "body": "{\n  \"mensagemId\": \"019a1793-e91c-703d-ad11-c70c18fb887e\",\n  \"status\": \"FALHA_PROCESSAMENTO\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Failure",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": "RANDOM",
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "18e92c0d-194f-4aa4-b642-4b8f5c9432c8"
+    },
+    {
+      "type": "route",
+      "uuid": "0dea0301-0624-4a1c-9372-ecf9e8ec99c4"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
